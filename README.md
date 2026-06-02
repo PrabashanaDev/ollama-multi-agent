@@ -69,9 +69,11 @@ To pause the agents, open `turn.txt` and change the text to `PAUSED`. Both Pytho
 ```text
 ├── .env                  # Local IP configuration (ignored in Git)
 ├── .gitignore            # Git ignore rules
+├── LoginController.php   # Sample target file for the standalone auditor
 ├── Start_Agents.bat      # Master execution script for Windows
 ├── agent_dev.py          # Script for the Developer Agent logic
 ├── agent_sec.py          # Script for the Security Expert Agent logic
+├── file_fixer.py         # Standalone utility to auto-fix individual code files
 ├── message_board.txt     # Shared memory and output interface
 ├── turn.txt              # Execution state management
 └── README.md             # Project documentation
