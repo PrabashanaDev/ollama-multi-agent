@@ -26,7 +26,7 @@ def write_to_board(role, message):
 def set_turn(turn_name):
     with open(TURN_FILE, 'w') as f: f.write(turn_name)
 
-print("🛡️ Security Agent Running in Background...")
+print(" Security Agent Running in Background...")
 
 while True:
     current_turn = read_file(TURN_FILE)
