@@ -18,10 +18,10 @@ TURN_FILE = "turn.txt"
 
 def read_file(filepath):
     if not os.path.exists(filepath): return ""
-    with open(filepath, 'r') as f: return f.read().strip()
+    with open(filepath, 'r', encoding='utf-8') as f: return f.read().strip()
 
 def write_to_board(role, message):
-    with open(BOARD_FILE, 'a') as f: f.write(f"\n\n--- {role} ---\n{message}")
+    with open(BOARD_FILE, 'a', encoding='utf-8') as f: f.write(f"\n\n--- {role} ---\n{message}")
 
 def set_turn(turn_name):
     with open(TURN_FILE, 'w') as f: f.write(turn_name)
