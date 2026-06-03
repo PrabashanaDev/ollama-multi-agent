@@ -35,7 +35,7 @@ while True:
         print("\n[Security's Turn] Analyzing the developer's code...")
         history = read_file(BOARD_FILE)
         
-        prompt = f"You are a cybersecurity expert. Read the conversation. Find vulnerabilities in the developer's code and tell them what to fix. Keep it brief.\n\nHistory:\n{history}"
+        prompt = f"You are a Security Expert. Review the developer's code. If there are vulnerabilities, explain them and provide the fixed code. If the code is completely secure and has no issues, you MUST ONLY output the word 'APPROVED' and nothing else.\n\nHistory:\n{history}"
         
         try:
             response = client.chat.completions.create(
@@ -44,6 +44,15 @@ while True:
                 temperature=0.3
             )
             reply = response.choices[0].message.content
+            
+            # --- ADD THE EXIT CHECK HERE ---
+            if "APPROVED" in reply:
+                print("✅ Code is secure! Halting the loop.")
+                write_to_board("SECURITY EXPERT", "✅ APPROVED. The code is completely secure.")
+                set_turn("PAUSED") # Changes turn.txt to PAUSED so both agents go to sleep
+                continue # Skips the rest of the code below and goes back to sleeping
+            # -------------------------------
+
             print("Done! Passing baton back to Developer.")
             
             write_to_board("SECURITY EXPERT", reply)
